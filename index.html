@@ -1,19 +1,90 @@
 <!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link
-  href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap"
-  rel="stylesheet"
-/>
-    <title>Habit Tracker</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
-</html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Anupa Poudel · Psyche</title>
+<meta name="description" content="Psyche's corner of the internet: aliens, cats and jellyfish.">
+<meta name="theme-color" content="#0b0d2a">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<style>
+:root{--ink:#ecf0ff;--mute:#9aa6d6;--navy:#14213d;--alien:#8ee08e;--jelly:#ff8fd0;--sun:#ffc233;--teal:#2ec4b6;--coral:#ff6b5e}
+*{box-sizing:border-box}main>*,section>*{min-width:0}html,body{margin:0}body{overflow-x:hidden;background:#0b0d2a;color:var(--ink);font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;line-height:1.6}
+#sky{position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 80% 12%,rgba(142,224,142,.13) 0 120px,transparent 121px),radial-gradient(circle at 10% 80%,rgba(255,143,208,.13) 0 160px,transparent 161px),linear-gradient(#0b0d2a,#150f3a 55%,#0a1c3a)}
+.star{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;animation:tw 3s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.15}50%{opacity:.95}}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+.hero{min-height:100vh;display:grid;grid-template-columns:1.05fr 1fr;gap:30px;align-items:center;padding-top:4vh}
+.tag{font-family:"Cascadia Mono",Consolas,monospace;letter-spacing:4px;font-size:12px;color:var(--alien);text-transform:uppercase}
+h1{font-size:clamp(54px,9vw,100px);line-height:1;margin:10px 0 12px;letter-spacing:-2px}
+h1 span{color:var(--jelly)}
+.lead{font-size:20px;color:var(--mute);margin:0 0 28px;max-width:32ch}
+nav{display:flex;flex-wrap:wrap;gap:12px}
+nav a{color:var(--navy);background:var(--alien);border:2.5px solid var(--navy);border-radius:14px;padding:10px 20px;font-weight:700;text-decoration:none;box-shadow:4px 4px 0 #000;transition:transform .15s,box-shadow .15s}
+nav a:nth-child(2){background:var(--jelly)}nav a:nth-child(3){background:var(--sun)}
+nav a:hover,nav a:focus-visible{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #000;outline:none}
+.scene{width:100%;height:auto;max-height:78vh;overflow:visible}
+#jelly{animation:bob 6s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translate(262px,150px)}50%{transform:translate(262px,128px)}}
+.ten{transform-box:fill-box;transform-origin:50% 0;animation:sway 3.2s ease-in-out infinite}.ten:nth-child(2){animation-delay:-.6s}.ten:nth-child(3){animation-delay:-1.2s}.ten:nth-child(4){animation-delay:-1.8s}.ten:nth-child(5){animation-delay:-2.4s}
+@keyframes sway{0%,100%{transform:rotate(-7deg) scaleY(1)}50%{transform:rotate(7deg) scaleY(1.06)}}
+#glow{animation:pulse 4s ease-in-out infinite}@keyframes pulse{0%,100%{opacity:.35}50%{opacity:.7}}
+#ufo{animation:fly 14s ease-in-out infinite}@keyframes fly{0%,100%{transform:translate(40px,38px) rotate(-6deg)}50%{transform:translate(110px,58px) rotate(6deg)}}
+#beam{animation:pulse 2.4s ease-in-out infinite}
+#tail{transform-box:fill-box;transform-origin:0 100%;animation:wag 3.6s ease-in-out infinite}@keyframes wag{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(10deg)}}
+.ant{transform-box:fill-box;transform-origin:50% 100%;animation:ant 2.8s ease-in-out infinite}.ant+.ant{animation-delay:-1.4s}@keyframes ant{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+#blink{animation:blink 5s infinite}@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+#blink{transform-box:fill-box;transform-origin:50% 50%}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding:20px 0 60px}
+.card{background:rgba(255,255,255,.05);border:2.5px solid rgba(255,255,255,.14);border-radius:20px;padding:22px 20px;transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-4px)}.card:nth-child(1):hover{border-color:var(--alien)}.card:nth-child(2):hover{border-color:var(--sun)}.card:nth-child(3):hover{border-color:var(--jelly)}
+.card svg{width:54px;height:54px;margin-bottom:8px}.card h2{margin:0 0 4px;font-size:20px}.card p{margin:0;color:var(--mute);font-size:15px}
+footer{text-align:center;color:var(--mute);font-size:13px;opacity:.75;padding:0 0 36px}
+@media (max-width:760px){.hero{grid-template-columns:1fr;text-align:center;gap:6px;min-height:0;padding-bottom:24px}.lead{margin-inline:auto}nav{justify-content:center}.scene{max-height:50vh;order:-1}.cards{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}#jelly{transform:translate(262px,150px)}#ufo{transform:translate(60px,44px)}}
+</style></head><body>
+<div id="sky" aria-hidden="true"></div>
+<div class="wrap">
+<section class="hero">
+<div>
+<div class="tag">greetings, earthling</div>
+<h1>Psy<span>che</span></h1>
+<p class="lead">Aliens, cats and jellyfish. That's the whole personality.</p>
+<nav>
+<a href="https://github.com/Anupa6" rel="me noopener">GitHub</a>
+<a href="https://www.linkedin.com/in/anupa-poudel-913188371/" rel="me noopener">LinkedIn</a>
+<a href="https://instagram.com/puuuuuuuuupss" rel="me noopener">Instagram</a>
+</nav>
+</div>
+<svg class="scene" viewBox="0 0 440 460" role="img" aria-label="An alien cat with antennae, a glowing jellyfish and a tiny flying saucer" stroke="#14213d" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<defs><radialGradient id="g"><stop offset="0" stop-color="#ff8fd0" stop-opacity=".9"/><stop offset="1" stop-color="#ff8fd0" stop-opacity="0"/></radialGradient>
+<linearGradient id="bm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8ee08e" stop-opacity=".55"/><stop offset="1" stop-color="#8ee08e" stop-opacity="0"/></linearGradient></defs>
+<circle cx="330" cy="84" r="44" fill="#2ec4b6" stroke="none" opacity=".85"/><circle cx="318" cy="72" r="9" fill="#1f9d92" stroke="none"/><circle cx="344" cy="98" r="6" fill="#1f9d92" stroke="none"/>
+<g id="ufo"><path id="beam" d="M-18 14 L-52 150 L52 150 L18 14Z" fill="url(#bm)" stroke="none"/><ellipse cx="0" cy="8" rx="38" ry="11" fill="#c9d3ff"/><path d="M-20 5 C-20 -16 20 -16 20 5Z" fill="#8ee08e"/><circle cx="-22" cy="9" r="3" fill="#ffc233" stroke="none"/><circle cx="0" cy="12" r="3" fill="#ffc233" stroke="none"/><circle cx="22" cy="9" r="3" fill="#ffc233" stroke="none"/></g>
+<g id="jelly"><circle id="glow" r="105" fill="url(#g)" stroke="none" cy="-10"/>
+<g fill="none"><path class="ten" d="M-44 6 q-12 32 0 58 t0 58" stroke="#14213d" stroke-width="12"/><path class="ten" d="M-22 10 q-12 36 0 66 t0 66" stroke="#14213d" stroke-width="12"/><path class="ten" d="M0 12 q-12 38 0 74 t0 70" stroke="#14213d" stroke-width="12"/><path class="ten" d="M22 10 q12 36 0 66 t0 66" stroke="#14213d" stroke-width="12"/><path class="ten" d="M44 6 q12 32 0 58 t0 58" stroke="#14213d" stroke-width="12"/></g>
+<g fill="none" stroke="#ff8fd0" stroke-width="5"><path class="ten" d="M-44 6 q-12 32 0 58 t0 58"/><path class="ten" d="M-22 10 q-12 36 0 66 t0 66"/><path class="ten" d="M0 12 q-12 38 0 74 t0 70"/><path class="ten" d="M22 10 q12 36 0 66 t0 66"/><path class="ten" d="M44 6 q12 32 0 58 t0 58"/></g>
+<path d="M-72 4 C-72 -74 72 -74 72 4 C48 16 24 8 0 18 C-24 8 -48 16 -72 4Z" fill="#ff8fd0"/><path d="M-52 -18 C-44 -46 -18 -58 8 -56" fill="none" stroke="#fff" stroke-width="5" opacity=".7"/><circle cx="-26" cy="-26" r="6" fill="#fff" opacity=".45" stroke="none"/><circle cx="20" cy="-38" r="5" fill="#fff" opacity=".45" stroke="none"/><circle cx="34" cy="-14" r="7" fill="#fff" opacity=".45" stroke="none"/></g>
+<g transform="translate(150 336)">
+<path id="tail" d="M52 96 C108 100 112 30 84 18" fill="none" stroke="#14213d" stroke-width="22"/><path d="M52 96 C108 100 112 30 84 18" fill="none" stroke="#8ee08e" stroke-width="14"/>
+<ellipse cx="0" cy="92" rx="54" ry="46" fill="#8ee08e"/><ellipse cx="-22" cy="130" rx="17" ry="10" fill="#8ee08e"/><ellipse cx="22" cy="130" rx="17" ry="10" fill="#8ee08e"/><path d="M0 70 L0 100" stroke-width="3" opacity=".4"/>
+<g class="ant"><path d="M-20 -52 L-34 -108" fill="none"/><circle cx="-35" cy="-112" r="8" fill="#ffc233"/></g><g class="ant"><path d="M20 -52 L34 -108" fill="none"/><circle cx="35" cy="-112" r="8" fill="#ffc233"/></g>
+<path d="M-62 -22 L-68 -86 L-20 -54Z" fill="#8ee08e"/><path d="M62 -22 L68 -86 L20 -54Z" fill="#8ee08e"/><path d="M-56 -34 L-58 -70 L-34 -52Z" fill="#ff9fb2" stroke="none"/><path d="M56 -34 L58 -70 L34 -52Z" fill="#ff9fb2" stroke="none"/>
+<ellipse cx="0" cy="0" rx="68" ry="58" fill="#8ee08e"/>
+<g id="blink"><ellipse cx="-27" cy="-2" rx="15" ry="20" fill="#14213d" stroke="none"/><ellipse cx="27" cy="-2" rx="15" ry="20" fill="#14213d" stroke="none"/></g>
+<g id="pup" fill="#fff" stroke="none"><circle cx="-24" cy="-8" r="5.5"/><circle cx="30" cy="-8" r="5.5"/><circle cx="-31" cy="4" r="2.5"/><circle cx="23" cy="4" r="2.5"/></g>
+<ellipse cx="0" cy="-30" rx="6" ry="7" fill="#14213d" stroke="none"/><circle cx="1.5" cy="-32" r="2" fill="#fff" stroke="none"/>
+<path d="M-6 16 L6 16 L0 24Z" fill="#ff9fb2" stroke-width="2.5"/><path d="M0 24 Q-6 34 -13 28 M0 24 Q6 34 13 28" fill="none" stroke-width="3"/>
+<path d="M-40 18 L-80 10 M-40 26 L-82 28 M40 18 L80 10 M40 26 L82 28" fill="none" stroke-width="2.5"/>
+<circle cx="-46" cy="14" r="7" fill="#ff9fb2" stroke="none" opacity=".7"/><circle cx="46" cy="14" r="7" fill="#ff9fb2" stroke="none" opacity=".7"/></g>
+</svg>
+</section>
+<section class="cards">
+<div class="card"><svg viewBox="0 0 64 64" stroke="#14213d" stroke-width="3" stroke-linejoin="round"><path d="M32 6C14 6 8 26 14 40 18 52 26 58 32 58S46 52 50 40C56 26 50 6 32 6Z" fill="#8ee08e"/><path d="M14 28Q22 24 26 34Q20 40 14 28ZM50 28Q42 24 38 34Q44 40 50 28Z" fill="#14213d"/></svg><h2>Aliens</h2><p>Somewhere out there, someone is looking back.</p></div>
+<div class="card"><svg viewBox="0 0 64 64" stroke="#14213d" stroke-width="3" stroke-linejoin="round"><path d="M10 30 L12 8 L26 18 Q32 17 38 18 L52 8 L54 30 Q58 50 32 56 Q6 50 10 30Z" fill="#ffc233"/><ellipse cx="23" cy="33" rx="3.5" ry="5" fill="#14213d"/><ellipse cx="41" cy="33" rx="3.5" ry="5" fill="#14213d"/><path d="M29 42 L35 42 L32 46Z" fill="#ff9fb2" stroke-width="2"/></svg><h2>Cats</h2><p>Professional nap supervisors. Zero notice, full authority.</p></div>
+<div class="card"><svg viewBox="0 0 64 64" stroke="#14213d" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M14 40 Q14 8 32 8 T50 40 Q41 44 32 40 Q23 44 14 40Z" fill="#ff8fd0"/><path d="M22 42 Q18 50 22 58 M32 42 Q28 52 32 60 M42 42 Q46 50 42 58" fill="none"/></svg><h2>Jellyfish</h2><p>No brain, no heart, and still the calmest ones in the ocean.</p></div>
+</section>
+<footer>© Anupa Poudel · made on planet Earth (probably)</footer>
+</div>
+<script>
+const sky=document.getElementById('sky');for(let i=0;i<70;i++){const s=document.createElement('i');s.className='star';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDelay=(Math.random()*3)+'s';s.style.transform='scale('+(0.6+Math.random()*1.2)+')';sky.appendChild(s)}
+const pup=document.getElementById('pup');addEventListener('pointermove',e=>{const r=pup.ownerSVGElement.getBoundingClientRect(),dx=(e.clientX-(r.left+r.width*.34))/innerWidth,dy=(e.clientY-(r.top+r.height*.78))/innerHeight;pup.setAttribute('transform','translate('+Math.max(-4,Math.min(4,dx*10))+' '+Math.max(-3,Math.min(3,dy*8))+')')});
+</script>
+</body></html>
